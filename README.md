@@ -1,14 +1,14 @@
-# OpsPilot — AI Incident Copilot
+# SevPilot — AI Incident Copilot
 
 **Turn noisy logs into a prioritized action plan.** Paste an alert, stack trace, or wall of logs and get a severity call, ranked root-cause hypotheses, safe mitigations, and exportable incident notes — with persistent incident memory on Cloudflare.
 
-[**Live demo**](https://opspilot.sriteja.workers.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Prompt design](PROMPTS.md)
+[**Live demo**](https://sevpilot.sriteja.workers.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Prompt design](PROMPTS.md)
 
-![OpsPilot welcome screen](docs/screenshot-welcome.png)
+![SevPilot welcome screen](docs/screenshot-welcome.png)
 
 ## Why it exists
 
-During an incident, the hard part is not finding a chatbot. It is turning incomplete, noisy evidence into a decision an on-call engineer can defend. OpsPilot is built around that workflow:
+During an incident, the hard part is not finding a chatbot. It is turning incomplete, noisy evidence into a decision an on-call engineer can defend. SevPilot is built around that workflow:
 
 - **Severity first.** Every new analysis starts with SEV1–SEV4 and a short justification.
 - **Evidence, not vibes.** Root causes are ranked with confidence and both supporting and contradicting evidence.
@@ -16,7 +16,7 @@ During an incident, the hard part is not finding a chatbot. It is turning incomp
 - **Incident memory.** Follow-up questions are answered against the session's durable transcript, not a fresh context window.
 - **Real streaming.** Tokens arrive over Server-Sent Events as the model writes, with stop, retry, and partial-output handling.
 
-![OpsPilot incident analysis](docs/screenshot-analysis.png)
+![SevPilot incident analysis](docs/screenshot-analysis.png)
 
 ## Features
 
@@ -78,8 +78,8 @@ Read the full design in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 **Requirements:** Node.js 20+ and a Cloudflare account.
 
 ```bash
-git clone https://github.com/sritejamuthangi/opspilot.git
-cd opspilot
+git clone https://github.com/sritejamuthangi/sevpilot.git
+cd sevpilot
 npm install
 npx wrangler login
 npm run dev
@@ -119,7 +119,7 @@ Workers AI remains the default and needs no key. When both are configured, `AI_P
 | `OPENAI_MODEL` | No | `gpt-4.1-mini` | OpenAI model name. |
 | `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | OpenAI-compatible endpoint. |
 | `MAX_OUTPUT_TOKENS` | No | `1800` | Output cap (clamped to 8,000). |
-| `APP_NAME` | No | `OpsPilot` | Name returned by `/api/health`. |
+| `APP_NAME` | No | `SevPilot` | Name returned by `/api/health`. |
 
 Secrets belong in `.dev.vars` locally and `wrangler secret put` in production. Never commit them.
 
@@ -132,7 +132,7 @@ Returns the app name, configured provider, model, and server time.
 ```json
 {
 	"ok": true,
-	"name": "OpsPilot",
+	"name": "SevPilot",
 	"version": "2.0.0",
 	"provider": "workers-ai",
 	"model": "@cf/google/gemma-4-26b-a4b-it",
@@ -197,9 +197,9 @@ The frontend was additionally exercised in a headless browser against a mock SSE
 npm run deploy
 ```
 
-The Worker is named `opspilot` in `wrangler.jsonc`, so the deployed demo URL is:
+The Worker is named `sevpilot` in `wrangler.jsonc`, so the deployed demo URL is:
 
-**https://opspilot.sriteja.workers.dev/**
+**https://sevpilot.sriteja.workers.dev/**
 
 To use OpenAI in production:
 
