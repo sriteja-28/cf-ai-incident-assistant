@@ -1,16 +1,44 @@
 {
-	"name": "cf-ai-incident-assistant",
-	"version": "0.0.0",
+	"name": "opspilot",
+	"version": "2.0.0",
 	"private": true,
+	"description": "OpsPilot — an AI incident copilot that turns noisy logs into a prioritized action plan, powered by Cloudflare Workers, Durable Objects, and Workers AI.",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
 	"scripts": {
-		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
-		"test": "vitest"
+		"deploy": "wrangler deploy",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"typecheck": "tsc --noEmit",
+		"check": "npm run typecheck && npm test",
+		"vendor": "node scripts/vendor.mjs"
+	},
+	"dependencies": {
+		"hono": "^5.0.1",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.12.4",
-		"vitest": "~3.2.0",
-		"wrangler": "^4.61.1"
-	}
+		"@cloudflare/vitest-plugin": "^1.11.3",
+		"@cloudflare/workers-types": "^5.20261209.1",
+		"dompurify": "^3.5.1",
+		"marked": "^18.4.1",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.0",
+		"wrangler": "^4.173.1"
+	},
+	"keywords": [
+		"sre",
+		"incident-response",
+		"cloudflare-workers",
+		"durable-objects",
+		"workers-ai",
+		"hono",
+		"typescript"
+	],
+	"author": "Sriteja"
 }

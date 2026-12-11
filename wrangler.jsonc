@@ -1,13 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cf-ai-incident-assistant",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-01-28",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "upload_source_maps": true,
   "assets": {
     "directory": "./public"
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
   },
   "durable_objects": {
     "bindings": [
@@ -20,10 +22,25 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["Conversation"] 
+      "new_sqlite_classes": ["Conversation"]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "20261211",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
     }
   ],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "APP_NAME": "OpsPilot",
+    "WORKERS_AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "MAX_OUTPUT_TOKENS": "1800"
   }
 }
