@@ -15,7 +15,7 @@ healthRoutes.get('/health', (c) => {
 	return c.json(
 		{
 			ok: true,
-			name: c.env.APP_NAME ?? 'OpsPilot',
+			name: c.env.APP_NAME ?? 'SevPilot',
 			version: '2.0.0',
 			provider: provider?.id ?? 'unconfigured',
 			model: provider?.model ?? null,

@@ -41,7 +41,7 @@ describe('buildChatMessages', () => {
 		);
 
 		expect(messages[0]?.role).toBe('system');
-		expect(messages[0]?.content).toContain('OpsPilot');
+		expect(messages[0]?.content).toContain('SevPilot');
 		expect(messages[0]?.content).toContain('2026-12-11T12:00:00.000Z');
 		expect(messages.at(-1)).toEqual({ role: 'user', content: 'New log line' });
 		expect(messages.some((message) => message.role === 'assistant')).toBe(true);

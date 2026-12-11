@@ -1,6 +1,6 @@
 # Architecture
 
-OpsPilot is a Cloudflare-native incident copilot. It combines a Hono API, one SQLite-backed Durable Object per analysis, and a provider-agnostic streaming layer. The frontend is static, framework-free, and served from the same Worker.
+SevPilot is a Cloudflare-native incident copilot. It combines a Hono API, one SQLite-backed Durable Object per analysis, and a provider-agnostic streaming layer. The frontend is static, framework-free, and served from the same Worker.
 
 ## Goals
 
@@ -185,7 +185,7 @@ The browser layer was validated separately in headless Chrome against a local mo
 
 - Durable Objects scale per session; there is no global session table to lock.
 - Each Worker request is stateless besides the DO stub lookup.
-- Workers AI is priced per token; the default Gemma model has a 256k context window, but OpsPilot deliberately budgets far below it to control latency and cost.
+- Workers AI is priced per token; the default Gemma model has a 256k context window, but SevPilot deliberately budgets far below it to control latency and cost.
 - Static assets are cached by Cloudflare; `/api/*` responses are `no-store`.
 - The rate limiter is per Cloudflare location and approximate by design.
 - `observability.enabled` gives request traces and structured console logs in the dashboard.

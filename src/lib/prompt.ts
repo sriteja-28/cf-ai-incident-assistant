@@ -24,7 +24,7 @@ export interface HistoryMessage {
 	content: string;
 }
 
-export const SYSTEM_PROMPT = `You are OpsPilot, a senior site reliability engineer (SRE) helping an on-call engineer during a live incident.
+export const SYSTEM_PROMPT = `You are SevPilot, a senior site reliability engineer (SRE) helping an on-call engineer during a live incident.
 
 Operating rules:
 - Be concise, specific, and actionable. Ground every claim in the evidence provided.

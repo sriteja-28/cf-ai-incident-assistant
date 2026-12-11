@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "opspilot",
+  "name": "sevpilot",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-11",
   "upload_source_maps": true,
@@ -39,7 +39,7 @@
     "enabled": true
   },
   "vars": {
-    "APP_NAME": "OpsPilot",
+    "APP_NAME": "SevPilot",
     "WORKERS_AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "MAX_OUTPUT_TOKENS": "1800"
   }

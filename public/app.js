@@ -1,12 +1,13 @@
 /* ==========================================================================
-   OpsPilot — AI Incident Copilot (frontend)
+   SevPilot — AI Incident Copilot (frontend)
    No frameworks, no build step. Talks to the Hono API with SSE streaming.
    ========================================================================== */
 
 'use strict';
 
 const MAX_CHARS = 32000;
-const STORAGE_KEY = 'opspilot.sessions.v1';
+const STORAGE_KEY = 'sevpilot.sessions.v1';
+const LEGACY_STORAGE_KEY = 'opspilot.sessions.v1';
 const MAX_STORED_SESSIONS = 30;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ASSISTANT_ICON =
@@ -299,9 +300,12 @@ async function copyText(text, successMessage = 'Copied to clipboard.') {
 
 function readIndex() {
 	try {
-		const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+		const stored = localStorage.getItem(STORAGE_KEY);
+		const legacy = stored === null ? localStorage.getItem(LEGACY_STORAGE_KEY) : null;
+		const parsed = JSON.parse(stored ?? legacy ?? '[]');
 		if (!Array.isArray(parsed)) return [];
-		return parsed
+
+		const entries = parsed
 			.filter((item) => item && typeof item.id === 'string' && UUID_RE.test(item.id))
 			.map((item) => ({
 				id: item.id,
@@ -311,6 +315,17 @@ function readIndex() {
 				messageCount: Number.isFinite(item.messageCount) ? item.messageCount : 0,
 			}))
 			.slice(0, MAX_STORED_SESSIONS);
+
+		if (legacy !== null) {
+			writeIndex(entries);
+			try {
+				localStorage.removeItem(LEGACY_STORAGE_KEY);
+			} catch {
+				// The legacy key is only a migration convenience.
+			}
+		}
+
+		return entries;
 	} catch {
 		return [];
 	}
@@ -468,7 +483,7 @@ function createAssistantMessage({ spinner = true } = {}) {
 
 	const author = document.createElement('span');
 	author.className = 'msg__author';
-	author.textContent = 'OpsPilot';
+	author.textContent = 'SevPilot';
 
 	const severityEl = document.createElement('span');
 	severityEl.className = 'sev-badge';
@@ -544,7 +559,7 @@ function renderStoredMessages() {
 	if (currentTruncated) {
 		const note = document.createElement('p');
 		note.className = 'chat-note';
-		note.textContent = 'Older messages are hidden to keep this view fast. OpsPilot still remembers the recent context of this incident.';
+		note.textContent = 'Older messages are hidden to keep this view fast. SevPilot still remembers the recent context of this incident.';
 		els.messages.append(note);
 	}
 
@@ -718,7 +733,7 @@ function startNewSession({ push = true, focus = true } = {}) {
 	resetWorkspace();
 
 	if (push) {
-		history.pushState({ opspilot: true }, '', baseUrl());
+		history.pushState({ sevpilot: true }, '', baseUrl());
 	}
 
 	if (focus) els.prompt.focus();
@@ -744,7 +759,7 @@ function routeFromLocation() {
 	}
 
 	if (location.hash) {
-		history.replaceState({ opspilot: true }, '', baseUrl());
+		history.replaceState({ sevpilot: true }, '', baseUrl());
 	}
 	startNewSession({ push: false, focus: false });
 }
@@ -759,7 +774,7 @@ async function openSession(id, { push = false } = {}) {
 	closeSidebar();
 
 	if (push) {
-		history.pushState({ opspilot: true }, '', `${baseUrl()}#/s/${id}`);
+		history.pushState({ sevpilot: true }, '', `${baseUrl()}#/s/${id}`);
 	}
 
 	const token = ++loadToken;
@@ -833,7 +848,7 @@ async function openSession(id, { push = false } = {}) {
 	} catch (error) {
 		if (token !== loadToken) return;
 		loadingSession = false;
-		history.replaceState({ opspilot: true }, '', baseUrl());
+		history.replaceState({ sevpilot: true }, '', baseUrl());
 		resetWorkspace();
 		toast(error instanceof Error ? error.message : 'Could not load that analysis.', 'error');
 	}
@@ -868,7 +883,7 @@ async function deleteCurrentSession() {
 		removeFromIndex(id);
 		els.deleteDialog.close();
 		loadToken += 1;
-		history.replaceState({ opspilot: true }, '', baseUrl());
+		history.replaceState({ sevpilot: true }, '', baseUrl());
 		resetWorkspace();
 		toast('Analysis deleted.', 'success');
 		announce('Analysis deleted.');
@@ -886,11 +901,11 @@ function exportMarkdown() {
 		return;
 	}
 
-	const title = currentTitle || 'OpsPilot incident analysis';
+	const title = currentTitle || 'SevPilot incident analysis';
 	const lines = [
 		`# ${title}`,
 		'',
-		`> OpsPilot analysis${currentSeverity ? ` · ${currentSeverity}` : ''}${currentModel ? ` · ${shortModel(currentModel)}` : ''}`,
+		`> SevPilot analysis${currentSeverity ? ` · ${currentSeverity}` : ''}${currentModel ? ` · ${shortModel(currentModel)}` : ''}`,
 		`> Exported ${new Date().toLocaleString()}`,
 		'',
 		'---',
@@ -898,7 +913,7 @@ function exportMarkdown() {
 	];
 
 	for (const message of currentMessages) {
-		lines.push(message.role === 'user' ? '## Incident input' : '## OpsPilot analysis');
+		lines.push(message.role === 'user' ? '## Incident input' : '## SevPilot analysis');
 		lines.push('', message.content.trim(), '');
 	}
 
@@ -912,7 +927,7 @@ function exportMarkdown() {
 	const stamp = new Date().toISOString().slice(0, 10);
 	const anchor = document.createElement('a');
 	anchor.href = url;
-	anchor.download = `opspilot-${slug || 'incident'}-${stamp}.md`;
+	anchor.download = `sevpilot-${slug || 'incident'}-${stamp}.md`;
 	document.body.append(anchor);
 	anchor.click();
 	anchor.remove();
@@ -1091,7 +1106,7 @@ function clearTransientTurns() {
 function ensureSession(promptText) {
 	if (!currentSessionId) {
 		currentSessionId = createUuid();
-		history.pushState({ opspilot: true }, '', `${baseUrl()}#/s/${currentSessionId}`);
+		history.pushState({ sevpilot: true }, '', `${baseUrl()}#/s/${currentSessionId}`);
 	}
 	if (!currentTitle) currentTitle = deriveTitle(promptText);
 }
@@ -1230,7 +1245,7 @@ async function streamTurn(promptText, turn) {
 		});
 
 		if (!donePayload) {
-			throw new TurnError('The stream ended before OpsPilot finished. Please retry.', { retryable: true });
+			throw new TurnError('The stream ended before SevPilot finished. Please retry.', { retryable: true });
 		}
 		if (!turn.text.trim()) {
 			throw new TurnError('The AI returned an empty report. Please retry.', { retryable: true });
@@ -1244,7 +1259,7 @@ async function streamTurn(promptText, turn) {
 		if (aborted) {
 			showTurnFailure(turn, {
 				stopped: true,
-				message: 'The stream was stopped before OpsPilot finished. This turn was not saved.',
+				message: 'The stream was stopped before SevPilot finished. This turn was not saved.',
 				retryable: true,
 			});
 		} else {

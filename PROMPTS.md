@@ -1,6 +1,6 @@
 # Prompt design
 
-The prompt is product logic, not decoration. OpsPilot's system prompt is deliberately short enough to fit comfortably in context but specific enough to produce a stable report an on-call engineer can scan under pressure.
+The prompt is product logic, not decoration. SevPilot's system prompt is deliberately short enough to fit comfortably in context but specific enough to produce a stable report an on-call engineer can scan under pressure.
 
 Source of truth: [`src/lib/prompt.ts`](src/lib/prompt.ts).
 
@@ -16,7 +16,7 @@ Source of truth: [`src/lib/prompt.ts`](src/lib/prompt.ts).
 ## System prompt
 
 ```text
-You are OpsPilot, a senior site reliability engineer (SRE) helping an on-call engineer during a live incident.
+You are SevPilot, a senior site reliability engineer (SRE) helping an on-call engineer during a live incident.
 
 Operating rules:
 - Be concise, specific, and actionable. Ground every claim in the evidence provided.
