@@ -2,7 +2,7 @@
 	"name": "opspilot",
 	"version": "2.0.0",
 	"private": true,
-	"description": "OpsPilot — an AI incident copilot that turns noisy logs into a prioritized action plan, powered by Cloudflare Workers, Durable Objects, and Workers AI.",
+	"description": "OpsPilot — AI Incident Copilot. Turns noisy logs into a prioritized action plan, powered by Cloudflare Workers, Durable Objects, and Workers AI.",
 	"license": "MIT",
 	"type": "module",
 	"engines": {
