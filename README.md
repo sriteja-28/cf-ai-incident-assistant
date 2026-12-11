@@ -2,7 +2,7 @@
 
 **Turn noisy logs into a prioritized action plan.** Paste an alert, stack trace, or wall of logs and get a severity call, ranked root-cause hypotheses, safe mitigations, and exportable incident notes — with persistent incident memory on Cloudflare.
 
-[**Live demo**](https://cf-ai-incident-assistant.sriteja.workers.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Prompt design](PROMPTS.md)
+[**Live demo**](https://opspilot.sriteja.workers.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Prompt design](PROMPTS.md)
 
 ![OpsPilot welcome screen](docs/screenshot-welcome.png)
 
@@ -78,8 +78,8 @@ Read the full design in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 **Requirements:** Node.js 20+ and a Cloudflare account.
 
 ```bash
-git clone <your-fork-url> cf-ai-incident-assistant
-cd cf-ai-incident-assistant
+git clone https://github.com/sritejamuthangi/opspilot.git
+cd opspilot
 npm install
 npx wrangler login
 npm run dev
@@ -197,9 +197,9 @@ The frontend was additionally exercised in a headless browser against a mock SSE
 npm run deploy
 ```
 
-The Worker name in `wrangler.jsonc` is intentionally still `cf-ai-incident-assistant`, so deploying updates the existing demo URL:
+The Worker is named `opspilot` in `wrangler.jsonc`, so the deployed demo URL is:
 
-**https://cf-ai-incident-assistant.sriteja.workers.dev/**
+**https://opspilot.sriteja.workers.dev/**
 
 To use OpenAI in production:
 
@@ -207,7 +207,7 @@ To use OpenAI in production:
 npx wrangler secret put OPENAI_API_KEY
 ```
 
-If you rename the Worker, update `name` in `wrangler.jsonc`; the URL becomes `https://<name>.<subdomain>.workers.dev`.
+To deploy under a different name, update `name` in `wrangler.jsonc`; the URL becomes `https://<name>.<subdomain>.workers.dev`.
 
 Tail production logs with:
 

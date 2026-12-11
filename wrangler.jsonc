@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cf-ai-incident-assistant",
+  "name": "opspilot",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-11",
   "upload_source_maps": true,
@@ -28,7 +28,7 @@
   "ratelimits": [
     {
       "name": "CHAT_RATE_LIMITER",
-      "namespace_id": "20261211",
+      "namespace_id": "20261212",
       "simple": {
         "limit": 8,
         "period": 60
